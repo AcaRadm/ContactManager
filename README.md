@@ -1,20 +1,31 @@
 # Contact Manager
 
-A Next.js 16 contact directory with Supabase Auth and PostgreSQL. Users can register, sign in, search, sort, add, edit and delete contacts. Row-level security restricts records to their owner.
+A contact directory built with Next.js, TypeScript and Supabase. Sign in to create, search, sort, edit and delete contacts. Search matches both names and email addresses.
 
-Adapted from [Dipesh Malvia’s Next.js tutorial](https://www.youtube.com/watch?v=LOmjWb9JfOI). This version uses Supabase instead of JSON Server.
+Each contact belongs to one account. The [PostgreSQL migration](supabase/migrations/202612210001_contacts.sql) defines the table and row-level security policy.
 
-## Setup
+## Run locally
 
-1. Create a new Supabase project. Run the SQL in `supabase/migrations/202612210001_contacts.sql` once in its SQL Editor.
-2. Copy `.env.example` to `.env.local`. Set SUPABASE_URL to the project URL and SUPABASE_PUBLISHABLE_KEY to the publishable key. Never use a secret or service role key.
-3. With Node.js 22 and npm, run `npm ci` and `npm run dev`. Open http://localhost:3000.
-4. Register with an email you control. If email confirmation is enabled, follow the confirmation link and then log in.
+1. Use Node.js 22 and npm. Create a Supabase project.
+2. Run the [migration](supabase/migrations/202612210001_contacts.sql) once in the Supabase SQL Editor.
+3. Install dependencies and create a local environment file.
 
-## Netlify
+```sh
+npm ci
+cp .env.example .env.local
+```
 
-Import this repository as a Next.js site. Set the same two variables for builds and functions before deploying. The build configuration is in netlify.toml. Set the Supabase Auth Site URL to the final HTTPS site URL. Use npm run build for local build checks.
+4. Set `SUPABASE_URL` to your project URL and `SUPABASE_PUBLISHABLE_KEY` to the publishable key. Keep the service role key out of this app.
+5. Run `npm run dev` and open [localhost:3000](http://localhost:3000). Register with an email you control. If email confirmation is enabled, follow the confirmation link before signing in.
 
-## Verification
+## Verify contact ownership
 
-Create two test accounts. Add a contact as the first account, edit it and refresh. Sign in as the second account and verify that the first contact is absent and its edit URL is inaccessible. Sign back in as the owner and delete it.
+Create a sample contact, edit it and refresh. Save the edit URL. Sign in with a second test account and confirm that the contact is absent and its edit URL is inaccessible. Return to the first account and delete the sample.
+
+## Build and deploy
+
+Run `npm run build` to check the production build. For Netlify, import the repository as a Next.js project and configure both environment variables for builds and functions. Set the Supabase Auth Site URL to the deployed HTTPS address. See [netlify.toml](netlify.toml).
+
+## Credits
+
+Adapted from [Dipesh Malvia’s Next.js tutorial](https://www.youtube.com/watch?v=LOmjWb9JfOI). This version replaces JSON Server with Supabase Auth and PostgreSQL.
